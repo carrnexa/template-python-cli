@@ -6,6 +6,7 @@
 - `hooks/` and `scripts/` hold repository tooling rather than package code. They are tested under `tests/` like the package.
 - Run `uv run pre-commit run --all-files` and `uv run pytest` before considering a change done.
 - Record user-facing changes with `uv run python scripts/changelog.py append <category> '<entry>'`. See [release-process.md](../docs/release-process.md) for the categories and entry style.
+- Python conventions live in [python.instructions.md](instructions/python.instructions.md).
 
 ## Documentation
 
