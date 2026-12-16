@@ -127,8 +127,7 @@ uv run pre-commit install
 
 The following documents provide additional information that may be useful when working on this project:
 
-- [Release Process](docs/release-process.md)
-- [Changelog Fragments](docs/changelog-fragments.md)
+- [Release Process](docs/release-process.md): Versioning, changelog fragments, and publishing a release
 
 ## License
 
