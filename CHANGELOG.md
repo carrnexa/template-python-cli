@@ -6,6 +6,44 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-16
+
+### Breaking Changes
+
+- Replaced the manually copied `hooks/post-commit` script with a `prepare-commit-msg` hook managed by pre-commit, so existing clones need to delete `.git/hooks/post-commit` and rerun `uv run pre-commit install`.
+- Changed the commit message prefix for GitHub issue numbers from `#123:` to `GH-123:` since Git can strip commit message lines that start with `#`.
+- Added a `.gitattributes` file that tracks images, documents, archives, and data files with Git LFS, so contributors now need Git LFS installed and set up with `git lfs install`.
+- Normalized text files to LF line endings through `.gitattributes`, except `.bat` and `.cmd` files, which keep CRLF.
+
+### Added
+
+- Added `scripts/changelog.py` with an `append` command that records changelog fragments for the current branch under `changes/` and a `compile` command that turns them into a new `CHANGELOG.md` release section.
+- Added a release process guide at `docs/release-process.md` covering versioning, changelog fragments, and publishing a release.
+- Added tests for the commit message hook and the changelog script.
+- Added EditorConfig and Markdown Preview Enhanced to the recommended VS Code extensions.
+
+### Changed
+
+- Rewrote the README with a required software table, instructions for generating a new project from the template, updated Git hook setup, and a references section.
+- Updated the package description and root CLI help text to `A CarrNexa Python CLI.` so generated projects start from neutral wording.
+- Changed the commit message hook to skip merge and squash commits.
+- Lowered the commit size limit for files not tracked by Git LFS from 1000 KB to 500 KB.
+- Switched the VS Code Markdown formatter from Prettier to markdownlint so tables are no longer padded, and expanded the markdownlint rules to enforce consistent heading, list, emphasis, code, and table styles.
+- Moved the Pyright configuration from VS Code settings into `pyproject.toml` and set the Ruff extension to prefer the repository configuration, so the editor and command line use the same settings.
+- Configured pytest to import tests by path and to add the `hooks` and `scripts` directories to the import path.
+- Set XML files to a 2-space indent in EditorConfig to match JSON and YAML.
+- Enabled trimming of trailing whitespace in the VS Code workspace settings.
+- Excluded every JSON file under `.vscode/` from the `check-json` hook since VS Code allows comments in them.
+
+### Removed
+
+- Removed the `logs/` entry from `.gitignore` until logging is reintroduced.
+- Removed redundant VS Code file associations and Prettier indentation settings now that EditorConfig provides them.
+
+### Fixed
+
+- Fixed the commit message hook picking up version numbers and other digits in branch names such as `release/v1.6.0` or `feature/add-v2-api` as issue references.
+
 ## [0.2.0] - 2026-08-08
 
 ### Added
@@ -41,6 +79,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Updated project metadata and build configuration to the org-specific template implementation.
 - Refreshed the README and lockfile to match the renamed package and new project layout.
 
-[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/carrnexa/template-python-cli/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/carrnexa/template-python-cli/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/carrnexa/template-python-cli/releases/tag/v0.1.0
