@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-16
+
+### Added
+
+- Added python instructions file for AI support
+
+### Changed
+
+- Simplified the commit instructions file to just a few lines and aligned with actual suage
+- Populated copilot instructions with basic project context and rules that might not be obvious
+
 ## [1.0.0] - 2026-12-16
 
 ### Breaking Changes
@@ -79,7 +90,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Updated project metadata and build configuration to the org-specific template implementation.
 - Refreshed the README and lockfile to match the renamed package and new project layout.
 
-[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/carrnexa/template-python-cli/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/carrnexa/template-python-cli/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/carrnexa/template-python-cli/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/carrnexa/template-python-cli/releases/tag/v0.1.0
