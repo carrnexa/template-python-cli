@@ -1,0 +1,2 @@
+- Simplified the commit instructions file to just a few lines and aligned with actual suage
+- Populated copilot instructions with basic project context and rules that might not be obvious
