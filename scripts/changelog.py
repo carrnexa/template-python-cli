@@ -11,6 +11,7 @@ import sys
 import tomllib
 from datetime import date
 from pathlib import Path
+from typing import Any
 
 # Fragment file stems mapped to their CHANGELOG.md headings, in the order they appear in a release
 CATEGORY_HEADINGS: dict[str, str] = {
@@ -326,6 +327,7 @@ def read_project_version(pyproject_path: Path) -> str:
     Returns:
         str: The value of `project.version`.
     """
+    pyproject: dict[str, Any] = {}
     with pyproject_path.open("rb") as pyproject_file:
         pyproject = tomllib.load(pyproject_file)
 
