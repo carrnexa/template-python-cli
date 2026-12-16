@@ -70,11 +70,11 @@ docstring-code-line-length = 100
 
 [tool.pyright]
 typeCheckingMode = "standard"
-extraPaths = ["hooks"]
+extraPaths = ["hooks", "scripts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["hooks"]
+pythonpath = ["hooks", "scripts"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
