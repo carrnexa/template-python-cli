@@ -1,3 +1,8 @@
+# Line endings (LF everywhere, matching .editorconfig, except Windows batch files which require CRLF)
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
 # Images
 *.png filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
