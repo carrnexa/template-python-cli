@@ -1,0 +1,1 @@
+- Added additional python instructions to declare enums before constants and define instance attributes at the top of a class

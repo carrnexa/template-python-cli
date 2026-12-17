@@ -9,6 +9,8 @@ applyTo: "**/*.py"
 - Typer commands exit with a member of `ExitCode` rather than a bare integer.
 - Modules under `src/` start with `from __future__ import annotations`.
 - Define helpers before the code that uses them so a file reads top-down.
+- Put enums directly after the imports, before module constants, so constants that use them stay grouped with related constants. An enum's members are the source of truth for their values, so don't define them from module constants.
+- Declare every instance attribute with a type annotation at the top of the class body, before any methods, so a class's full state is visible in one place. List them in the same order `__init__` assigns them, public attributes before private ones unless one is calculated from another. Assign them in `__init__` (or a helper it calls), and never create new attributes anywhere else.
 - End each module with `__all__`, listing only the names meant to be imported by other modules, and order it by where each name is defined in the file rather than alphabetically. Leave out entry points and internal helpers such as `main`.
 
 ## Control Flow
