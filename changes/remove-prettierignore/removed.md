@@ -1,1 +1,0 @@
-- Removed `.prettierignore`, since Prettier already skips files listed in `.gitignore` and has no parser for Python files.

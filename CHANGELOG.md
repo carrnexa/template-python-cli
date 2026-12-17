@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-17
+
+### Removed
+
+- Removed the PowerShell extension from the recommended VS Code extensions, since the template has no PowerShell scripts.
+- Removed `.prettierignore`, since Prettier already skips files listed in `.gitignore` and has no parser for Python files.
+
 ## [1.0.1] - 2026-12-16
 
 ### Added
@@ -90,7 +97,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Updated project metadata and build configuration to the org-specific template implementation.
 - Refreshed the README and lockfile to match the renamed package and new project layout.
 
-[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/carrnexa/template-python-cli/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/carrnexa/template-python-cli/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/carrnexa/template-python-cli/compare/v0.2.0...v1.0.0
 [0.2.0]: https://github.com/carrnexa/template-python-cli/compare/v0.1.0...v0.2.0
