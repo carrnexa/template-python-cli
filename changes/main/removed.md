@@ -1,0 +1,1 @@
+- Removed the PowerShell extension from the recommended VS Code extensions, since the template has no PowerShell scripts.
