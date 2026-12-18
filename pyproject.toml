@@ -1,6 +1,6 @@
 [project]
 name = "carrnexa-app-name"
-version = "1.0.2"
+version = "1.0.3"
 description = "A CarrNexa Python CLI."
 readme = "README.md"
 requires-python = ">=3.12.10"
