@@ -15,7 +15,7 @@ from typing import Any
 
 # Fragment file stems mapped to their CHANGELOG.md headings, in the order they appear in a release
 CATEGORY_HEADINGS: dict[str, str] = {
-    "breaking": "Breaking Changes",
+    "breaking": "Breaking",
     "added": "Added",
     "changed": "Changed",
     "deprecated": "Deprecated",

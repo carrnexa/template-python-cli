@@ -31,7 +31,7 @@ The following categories are available, listed in the order they appear in `CHAN
 
 | File | Heading | Purpose |
 | - | - | - |
-| `breaking.md` | Breaking Changes | Incompatible API, CLI flag, or configuration changes |
+| `breaking.md` | Breaking | Incompatible API, CLI flag, or configuration changes |
 | `added.md` | Added | New user-facing features or CLI commands |
 | `changed.md` | Changed | Changes to existing functionality that remain backward compatible |
 | `deprecated.md` | Deprecated | Features or flags that will be removed in a future version |

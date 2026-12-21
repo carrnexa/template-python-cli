@@ -1,0 +1,1 @@
+- Renamed the `Breaking Changes` changelog heading to `Breaking`, matching the single-word headings of the other categories.

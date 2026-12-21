@@ -32,7 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [1.0.0] - 2026-12-16
 
-### Breaking Changes
+### Breaking
 
 - Replaced the manually copied `hooks/post-commit` script with a `prepare-commit-msg` hook managed by pre-commit, so existing clones need to delete `.git/hooks/post-commit` and rerun `uv run pre-commit install`.
 - Changed the commit message prefix for GitHub issue numbers from `#123:` to `GH-123:` since Git can strip commit message lines that start with `#`.

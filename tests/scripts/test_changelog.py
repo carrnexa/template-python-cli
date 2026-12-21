@@ -49,7 +49,7 @@ def test_insert_release_orders_categories_and_skips_empty_ones() -> None:
     expected_section = (
         "## [Unreleased]\n\n"
         "## [1.1.0] - 2026-12-15\n\n"
-        "### Breaking Changes\n\n"
+        "### Breaking\n\n"
         "- Removed the `--legacy` flag.\n\n"
         "### Fixed\n\n"
         "- Fixed a crash.\n\n"
