@@ -55,13 +55,30 @@ Once generated, update all package-specific values to avoid conflicts with the o
 - [pyproject.toml](pyproject.toml)
     - `[project]`
         - `name`
+        - `version`, reset to the new project's starting version, such as `0.1.0`
     - `[project.urls]`
     - `[tool.uv.build-backend]`
     - `[project.scripts]`
 - [src/carrnexa/app_name/](src/carrnexa/app_name/)
+- [CHANGELOG.md](CHANGELOG.md), reset to an empty `[Unreleased]` section with no release sections or version links, as shown below
+- [changes/](changes/), with every fragment directory deleted and only `.gitkeep` kept
 
 > [!TIP]
 > The `src/carrnexa/app_name/` directory should match the new project name once the namespace prefix is removed and all hyphens are replaced with underscores. For example, if your new project name is `carrnexa-new-project`, the directory should be renamed to `src/carrnexa/new_project/`.
+
+The reset `CHANGELOG.md` keeps the header and points the `[Unreleased]` link at the new repository's commit history. The changelog script turns it into a comparison link when the first release is compiled.
+
+```markdown
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+[Unreleased]: https://github.com/carrnexa/<new-repo-name>/commits/main
+```
 
 After those updates are made, run `uv sync` to align dependencies and package information with the new project configuration; then, remove this section and update any remaining references below.
 
