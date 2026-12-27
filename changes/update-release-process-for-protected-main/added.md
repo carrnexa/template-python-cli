@@ -1,0 +1,1 @@
+- Added the GitHub CLI to the required software in the README, since the release process uses it.
