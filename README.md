@@ -120,7 +120,7 @@ This repository includes workspace settings and recommended extensions for VS Co
 
 ## Git Hooks
 
-This repository uses Git hooks to run a series of checks before code is committed and to prefix commit messages with the issue reference from the branch name (e.g. `GH-123:` or `ABC-123:`). Binary and data files are stored with Git LFS (see [.gitattributes](.gitattributes)), and files over 500 KB that are not tracked by LFS are rejected at commit time. If you are contributing to this project, set up Git LFS and the hooks locally by running the following commands:
+This repository uses Git hooks to run a series of checks before code is committed and to prefix commit messages with the issue reference from the branch name. The prefix is added for the branch names GitHub and Jira create from an issue: `123-issue-title` becomes `GH-123:`, and `ABC-123-summary` or `feature/ABC-123-summary` becomes `ABC-123:`. Binary and data files are stored with Git LFS (see [.gitattributes](.gitattributes)), and files over 500 KB that are not tracked by LFS are rejected at commit time. If you are contributing to this project, set up Git LFS and the hooks locally by running the following commands:
 
 ```bash
 git lfs install

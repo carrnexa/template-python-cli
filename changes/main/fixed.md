@@ -1,1 +1,2 @@
 - Fixed Prettier adding trailing commas to JSON, JSONC, `.code-snippets`, and `.code-workspace` files.
+- Fixed the commit message hook treating numbers in branch names such as `run/2026-12-27` as GitHub issues. It now only recognizes the branch names GitHub and Jira create from an issue, so hand-named branches such as `feature/34-add-v2-api` are no longer prefixed.

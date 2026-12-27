@@ -6,23 +6,34 @@ import subprocess
 import sys
 from pathlib import Path
 
-# JIRA key (ABC-123) or GitHub issue number (123) at the start of a branch segment
-ISSUE_REF = re.compile(r"(?:^|/)([A-Z]{2,}-[0-9]+|[0-9]+)(?=-|$)")
+# GitHub's "Create a branch" on an issue names it "<number>-<title>", with no prefix
+GITHUB_BRANCH = re.compile(r"^([0-9]+)-")
+
+# Jira's "Create branch" names it "<key>-<summary>", optionally after a type such as "feature/"
+JIRA_BRANCH = re.compile(r"^(?:[^/]+/)?([A-Z][A-Z0-9_]+-[0-9]+)(?=-|$)")
 
 
 def extract_issue_reference(branch_name: str) -> str | None:
-    """Search for an issue reference in the branch name and return it if found.
+    """Return the issue reference from a GitHub or Jira issue branch name.
+
+    Only the branch names those tools generate are recognized, so numbers elsewhere in a branch
+    name, such as dates or versions, are not mistaken for issue references.
 
     Args:
         branch_name (str): The name of the current branch.
 
     Returns:
-        str | None: The issue reference if found, otherwise None.
+        str | None: The GitHub issue number or Jira issue key if found, otherwise None.
     """
-    match = ISSUE_REF.search(branch_name)
-    if match is None:
-        return None
-    return match.group(1)
+    github_match = GITHUB_BRANCH.match(branch_name)
+    if github_match is not None:
+        return github_match.group(1)
+
+    jira_match = JIRA_BRANCH.match(branch_name)
+    if jira_match is not None:
+        return jira_match.group(1)
+
+    return None
 
 
 def main() -> int:
