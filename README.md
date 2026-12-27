@@ -12,6 +12,7 @@ The following software is required to use this repository:
 | [uv](https://docs.astral.sh/uv/getting-started/installation/) | 0.11.24 | |
 | [Git](https://git-scm.com/install/) | 2.55.0 | Only needed if cloning or contributing |
 | [Git LFS](https://git-lfs.com) | 3.7.1 | Only needed if cloning or contributing |
+| [GitHub CLI](https://cli.github.com) | 2.106.1 | Only needed for publishing releases |
 | [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell?view=powershell-7.6) | 7.6.4 | For Windows users only |
 
 > [!NOTE]

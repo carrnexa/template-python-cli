@@ -49,13 +49,16 @@ The script creates the branch's directory and category file as needed and adds t
 
 ## Publishing a Release
 
-Follow these steps to publish a release. Steps 6 and 7 are manual until a tag-triggered release workflow is added.
+`main` only accepts changes through pull requests, so a release is prepared on its own branch and merged like any other change. The tag is created on the merge commit once the pull request is merged, and the GitHub release stays a draft until then, so nothing permanent happens before the release has been reviewed. Building the files and publishing the release are manual until a tag-triggered release workflow is added.
 
-1. Start from an up-to-date `main` branch:
+Run the commands from the repository root.
+
+1. Create a release branch from an up-to-date `main` branch:
 
     ```bash
     git switch main
     git pull --ff-only
+    git switch -c release/vX.Y.Z
     ```
 
 2. Update the package version with `uv version`, which also keeps `uv.lock` in sync. Use either an explicit version or a Semantic Versioning bump:
@@ -81,28 +84,48 @@ Follow these steps to publish a release. Steps 6 and 7 are manual until a tag-tr
     uv run pytest
     ```
 
-5. Commit the release, tag it, and push both:
+5. Commit the release, push the branch, and open a pull request:
 
     ```bash
     git add pyproject.toml uv.lock CHANGELOG.md changes
     git commit -m "Prepare release vX.Y.Z"
-    git tag -a vX.Y.Z -m "Release vX.Y.Z"
-    git push origin main vX.Y.Z
+    git push -u origin release/vX.Y.Z
+    gh pr create --base main --title "Prepare release vX.Y.Z" --body "Bumps the version to X.Y.Z and compiles the changelog fragments into CHANGELOG.md."
     ```
 
-6. Build the source distribution and wheel from the tag:
+6. Copy the new `CHANGELOG.md` section, without its heading, into a temporary `release-notes.md` file. Then build the source distribution and wheel and create a draft release with them:
 
     ```bash
-    git checkout --detach vX.Y.Z
-    uv build
+    uv build --clear
+    gh release create vX.Y.Z --draft --title "vX.Y.Z" --notes-file release-notes.md dist/*.whl dist/*.tar.gz
     ```
 
-7. Create a GitHub release from the tag, using the new `CHANGELOG.md` section as the release notes, and attach the files from `dist/`. If the package is distributed through a package index such as PyPI, publish the same files there. For PyPI, use [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) once the project and repository are configured for it, since it uses short-lived credentials from GitHub instead of a long-lived API token.
+    A draft release has no tag yet. Its tag is created when it is published in step 8. Delete `release-notes.md` once the draft exists, and review the draft on GitHub alongside the pull request.
 
-## Protected Branches
+7. Once CI passes and the release has been reviewed, merge the pull request and update `main`:
 
-If `main` requires pull requests, do steps 2 through 5 on a `release/vX.Y.Z` branch without creating the tag, and merge it through a pull request. Then tag the merge commit on `main`, push the tag, and continue with step 6.
+    ```bash
+    gh pr merge --merge --delete-branch
+    git switch main
+    git pull --ff-only
+    ```
+
+    The merge commit contains the same files as the release commit the draft was built from, so the attached files still match.
+
+8. Tag the merge commit, push the tag, and publish the draft:
+
+    ```bash
+    git tag -a vX.Y.Z -m "Release vX.Y.Z"
+    git push origin vX.Y.Z
+    gh release edit vX.Y.Z --draft=false --latest
+    ```
+
+    Pushing the annotated tag before publishing means GitHub uses it rather than creating a lightweight tag when the release is published.
+
+9. If the package is distributed through a package index such as PyPI, publish the same files there. For PyPI, use [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) once the project and repository are configured for it, since it uses short-lived credentials from GitHub instead of a long-lived API token.
 
 ## Fixing a Published Release
 
-Once a release has been published, never move, recreate, or force-update its tag. Fix the problem through normal development and publish a new patch version instead.
+Releases are immutable once published. GitHub locks the tag and the attached files and adds a signed release attestation that `gh release verify vX.Y.Z` checks. Fix any problem through normal development and publish a new patch version instead.
+
+Until it is published, a draft release can be edited or deleted freely. If the release pull request needs changes, push them to the release branch, then rebuild the files and replace the draft's assets before merging.
