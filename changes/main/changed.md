@@ -3,3 +3,4 @@
 - Changed VS Code to leave reference link checks to markdownlint and to stop highlighting ambiguous characters in Markdown, so typographic punctuation and math symbols are no longer flagged.
 - Moved the TOML formatting settings from `.vscode/settings.json` into `.taplo.toml`, so VS Code and the taplo hook use the same settings.
 - Pinned the Node.js version used by pre-commit hooks to the current LTS release and upgraded `nodeenv`, so a new Node.js prerelease can no longer break hook installs.
+- Changed the markdownlint pre-commit hook to fix what it can, matching the other formatting hooks, so only problems that need a person block the commit.

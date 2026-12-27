@@ -1,0 +1,20 @@
+{
+  "heading-style": {"style": "atx"},
+  "ul-style": {"style": "dash"},
+  "ul-indent": {"indent": 4},
+  "line-length": false,
+  "no-duplicate-heading": {"siblings_only": true},
+  "ol-prefix": {"style": "ordered"},
+  "no-inline-html": {"allowed_elements": ["img"], "table_allowed_elements": ["br"]},
+  "hr-style": {"style": "---"},
+  "first-line-h1": false,
+  "code-fence-style": {"style": "backtick"},
+  "emphasis-style": {"style": "asterisk"},
+  "strong-style": {"style": "asterisk"},
+  "reference-links-images": {
+    "shortcut_syntax": true,
+    "ignored_labels": ["x", "!note", "!tip", "!important", "!warning", "!caution"]
+  },
+  "table-pipe-style": {"style": "leading_and_trailing"},
+  "table-column-style": {"style": "compact"}
+}

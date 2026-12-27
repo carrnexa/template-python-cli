@@ -1,5 +1,5 @@
-- Added markdownlint-cli2 to pre-commit, with one `.markdownlint-cli2.jsonc` config shared by the hook and the VS Code extension.
-- Added an `invisible-characters` markdownlint rule that reports invisible characters and spaces other than the ASCII space in Markdown files.
+- Added markdownlint-cli2 to pre-commit, using the same `.markdownlint.jsonc` rules as the VS Code extension.
+- Added an `invisible-characters` pre-commit hook that reports invisible characters and replaces spaces other than the ASCII space in every text file, while allowing tabs, line endings, and emoji sequences.
 - Added Prettier and taplo pre-commit hooks, so JSON, YAML, JavaScript, and TOML formatting is checked at commit time and not only on save in VS Code.
 - Added a VS Code section to the README covering workspace trust and recommended extensions, and noted that the first commit takes longer while hook tools install.
 - Added a CI workflow that runs pre-commit and the test suite on Linux and Windows for every push to `main` and every pull request.

@@ -11,6 +11,11 @@ repos:
         language: python
         entry: python hooks/prepare_commit_msg.py
         stages: [prepare-commit-msg]
+      - id: invisible-characters
+        name: check for invisible characters
+        language: python
+        entry: python hooks/check_invisible_characters.py
+        types: [text]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -51,3 +56,4 @@ repos:
     rev: v0.25.0
     hooks:
       - id: markdownlint-cli2
+        args: [--fix]
