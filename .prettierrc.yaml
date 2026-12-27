@@ -10,6 +10,6 @@ bracketSameLine: false
 arrowParens: "always"
 
 overrides:
-  - files: ["*.json", "*.jsonc"]
+  - files: ["*.json", "*.jsonc", "*.code-snippets", "*.code-workspace"]
     options:
       trailingComma: "none"
