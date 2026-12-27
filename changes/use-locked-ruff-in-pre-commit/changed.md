@@ -1,0 +1,1 @@
+- Changed the Ruff pre-commit hooks to run the Ruff locked in `uv.lock`, so pre-commit, the terminal, and VS Code always use the same version, and upgraded Ruff to 0.17.8.

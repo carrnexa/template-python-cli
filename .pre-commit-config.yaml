@@ -37,12 +37,21 @@ repos:
     hooks:
       - id: docformatter
         args: [--in-place, --wrap-summaries=100, --wrap-descriptions=100, --close-quotes-on-newline]
-  - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.21
+  # Runs the Ruff locked in uv.lock so the hook, the terminal, and VS Code use the same version
+  - repo: local
     hooks:
       - id: ruff-check
-        args: [--fix]
+        name: ruff check
+        language: unsupported
+        entry: uv run ruff check --fix --force-exclude
+        types_or: [python, pyi]
+        require_serial: true
       - id: ruff-format
+        name: ruff format
+        language: unsupported
+        entry: uv run ruff format --force-exclude
+        types_or: [python, pyi]
+        require_serial: true
   - repo: https://github.com/rbubley/mirrors-prettier
     rev: v3.10.3
     hooks:
