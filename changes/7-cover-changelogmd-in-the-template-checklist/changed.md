@@ -1,0 +1,1 @@
+- Expanded the README checklist for new projects to cover resetting `CHANGELOG.md`, the `changes/` fragments, and the project version, with an example of the reset changelog.
