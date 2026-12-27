@@ -1,0 +1,1 @@
+- Upgraded `filelock` and `virtualenv` in `uv.lock` to versions that fix the vulnerabilities Dependabot reported in them.
