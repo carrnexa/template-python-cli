@@ -1,0 +1,1 @@
+- Added a Dependabot configuration that opens grouped monthly update pull requests for uv dependencies, GitHub Actions, and pre-commit hooks.
