@@ -16,5 +16,7 @@
     "table-column-style": {"style": "compact"},
     "reference-links-images": {"shortcut_syntax": true}
   },
-  "customRules": ["markdownlint-rule-extended-ascii"]
+
+  // Vendored from markdownlint-rule-extended-ascii v0.2.1 so no Node install is needed
+  "customRules": ["./.markdownlint/extended-ascii.cjs"]
 }
