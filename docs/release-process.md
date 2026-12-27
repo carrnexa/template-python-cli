@@ -61,12 +61,13 @@ Run the commands from the repository root.
     git switch -c release/vX.Y.Z
     ```
 
-2. Update the package version with `uv version`, which also keeps `uv.lock` in sync. Use either an explicit version or a Semantic Versioning bump:
+2. Update the package version with `uv version`, which also keeps `uv.lock` in sync:
 
     ```bash
-    uv version 1.6.0
-    uv version --bump minor
+    uv version X.Y.Z
     ```
+
+    To bump by Semantic Versioning instead of giving the version, use `uv version --bump patch`, `minor`, or `major`.
 
 3. Compile the fragments under `changes/` into a new version section in `CHANGELOG.md`:
 
@@ -119,12 +120,7 @@ Run the commands from the repository root.
     git rev-list --count HEAD..origin/main
     ```
 
-    A result of `0` means the branch is current. If it is behind, don't merge it, and don't use the pull request's "Update branch" button either, since that brings in new fragments without compiling them. Close the pull request, delete the draft release and the branch, and start again from step 1:
-
-    ```bash
-    gh pr close release/vX.Y.Z --delete-branch
-    gh release delete vX.Y.Z --yes
-    ```
+    A result of `0` means the branch is current. Any other result means it is behind, so don't merge it, and follow [Restarting a Release](#restarting-a-release) instead.
 
 9. Merge the pull request, update `main`, and look up the merge commit, which is the release commit:
 
@@ -152,6 +148,17 @@ Run the commands from the repository root.
     Naming the commit keeps the tag on the release commit even if something else has been merged into `main` since. Pushing the annotated tag before publishing means GitHub uses it rather than creating a lightweight tag when the release is published.
 
 11. If the package is distributed through a package index such as PyPI, publish the same files there. For PyPI, use [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) once the project and repository are configured for it, since it uses short-lived credentials from GitHub instead of a long-lived API token.
+
+## Restarting a Release
+
+A release has to be prepared again if `main` moves ahead of the release branch before it is merged, or if the release should not go ahead. Don't use the pull request's "Update branch" button to catch up, since that brings in new fragments without compiling them into the changelog. Instead, close the pull request and delete the draft release and the branch:
+
+```bash
+gh pr close release/vX.Y.Z --delete-branch
+gh release delete vX.Y.Z --yes
+```
+
+Nothing has been tagged or published at this point, so nothing is lost. Start again from step 1 of [Publishing a Release](#publishing-a-release) when the release is ready.
 
 ## Fixing a Published Release
 
