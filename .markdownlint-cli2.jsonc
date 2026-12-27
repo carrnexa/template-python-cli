@@ -19,7 +19,5 @@
     "table-pipe-style": {"style": "leading_and_trailing"},
     "table-column-style": {"style": "compact"}
   },
-
-  // Vendored from markdownlint-rule-extended-ascii v0.2.1 so no Node install is needed
-  "customRules": ["./.markdownlint/extended-ascii.cjs"]
+  "customRules": ["./.markdownlint/invisible-characters.mjs"]
 }
