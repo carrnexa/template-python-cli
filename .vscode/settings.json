@@ -27,6 +27,7 @@
 
   /* Markdown */
   "markdown.validate.enabled": true,
+  "markdown.validate.referenceLinks.enabled": "ignore",
 
   /* XML */
   "xml.format.emptyElements": "collapse",
