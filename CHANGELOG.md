@@ -6,6 +6,44 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-27
+
+### Added
+
+- Added a Dependabot configuration that opens grouped monthly update pull requests for uv dependencies, GitHub Actions, and pre-commit hooks.
+- Added markdownlint-cli2 to pre-commit, using the same `.markdownlint.jsonc` rules as the VS Code extension.
+- Added an `invisible-characters` pre-commit hook that reports invisible characters and replaces spaces other than the ASCII space in every text file, while allowing tabs, line endings, and emoji sequences.
+- Added Prettier and taplo pre-commit hooks, so JSON, YAML, JavaScript, and TOML formatting is checked at commit time and not only on save in VS Code.
+- Added a VS Code section to the README covering workspace trust and recommended extensions, and noted that the first commit takes longer while hook tools install.
+- Added a CI workflow that runs pre-commit and the test suite on Linux and Windows for every push to `main` and every pull request.
+- Added `pyright` as a dev dependency and a type check step in CI, so type errors are caught outside VS Code.
+- Added a `.python-version` file pinning development and CI to Python 3.12, the oldest supported version, so newer local interpreters are not picked up by accident.
+
+### Changed
+
+- Expanded the README checklist for new projects to cover resetting `CHANGELOG.md`, the `changes/` fragments, and the project version, with an example of the reset changelog.
+- Renamed the `Breaking Changes` changelog heading to `Breaking`, matching the single-word headings of the other categories.
+- Changed markdownlint to report undefined shortcut reference links, ignoring task list checkboxes and GitHub alerts such as `[!NOTE]`.
+- Changed VS Code to leave reference link checks to markdownlint and to stop highlighting ambiguous characters in Markdown, so typographic punctuation and math symbols are no longer flagged.
+- Moved the TOML formatting settings from `.vscode/settings.json` into `.taplo.toml`, so VS Code and the taplo hook use the same settings.
+- Pinned the Node.js version used by pre-commit hooks to the current LTS release and upgraded `nodeenv`, so a new Node.js prerelease can no longer break hook installs.
+- Changed the markdownlint pre-commit hook to fix what it can, matching the other formatting hooks, so only problems that need a person block the commit.
+- Linked the commit message instructions from the Copilot instructions, so agents follow the same message style as VS Code commit message generation.
+- Changed the Ruff pre-commit hooks to run the Ruff locked in `uv.lock`, so pre-commit, the terminal, and VS Code always use the same version, and upgraded Ruff to 0.17.8.
+
+### Removed
+
+- Removed the JSONC file association for `*.manifest` files, since those are XML.
+
+### Fixed
+
+- Fixed Prettier adding trailing commas to JSON, JSONC, `.code-snippets`, and `.code-workspace` files.
+- Fixed the commit message hook treating numbers in branch names such as `run/2026-12-27` as GitHub issues. It now only recognizes the branch names GitHub and Jira create from an issue, so hand-named branches such as `feature/34-add-v2-api` are no longer prefixed.
+
+### Security
+
+- Upgraded `filelock` and `virtualenv` in `uv.lock` to versions that fix the vulnerabilities Dependabot reported in them.
+
 ## [1.0.3] - 2026-12-17
 
 ### Added
@@ -103,7 +141,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Updated project metadata and build configuration to the org-specific template implementation.
 - Refreshed the README and lockfile to match the renamed package and new project layout.
 
-[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.0.3...HEAD
+[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/carrnexa/template-python-cli/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/carrnexa/template-python-cli/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/carrnexa/template-python-cli/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/carrnexa/template-python-cli/compare/v1.0.0...v1.0.1

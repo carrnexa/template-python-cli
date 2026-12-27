@@ -1,1 +1,0 @@
-- Added a `.python-version` file pinning development and CI to Python 3.12, the oldest supported version, so newer local interpreters are not picked up by accident.
