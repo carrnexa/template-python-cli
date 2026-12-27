@@ -1,7 +1,0 @@
-- Renamed the `Breaking Changes` changelog heading to `Breaking`, matching the single-word headings of the other categories.
-- Changed markdownlint to report undefined shortcut reference links, ignoring task list checkboxes and GitHub alerts such as `[!NOTE]`.
-- Changed VS Code to leave reference link checks to markdownlint and to stop highlighting ambiguous characters in Markdown, so typographic punctuation and math symbols are no longer flagged.
-- Moved the TOML formatting settings from `.vscode/settings.json` into `.taplo.toml`, so VS Code and the taplo hook use the same settings.
-- Pinned the Node.js version used by pre-commit hooks to the current LTS release and upgraded `nodeenv`, so a new Node.js prerelease can no longer break hook installs.
-- Changed the markdownlint pre-commit hook to fix what it can, matching the other formatting hooks, so only problems that need a person block the commit.
-- Linked the commit message instructions from the Copilot instructions, so agents follow the same message style as VS Code commit message generation.
