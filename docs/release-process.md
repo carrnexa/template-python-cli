@@ -108,7 +108,8 @@ Run the commands from the repository root.
     - A new `CHANGELOG.md` section with correctly grouped and worded entries and updated comparison links.
     - Clear migration guidance for any breaking changes.
     - Only the released fragment directories removed from `changes/`.
-    - Release notes on the draft that match the new changelog section, and both files attached.
+    - Release notes on the draft that match the new changelog section.
+    - The wheel and source distribution attached to the draft.
     - Passing CI.
 
 8. Before merging, make sure the release branch still contains the current `main`. Otherwise, changes merged into `main` after step 1 would be released without changelog entries, and the attached files would no longer match the tagged commit. From the release branch, count the commits on `main` that the branch is missing:
