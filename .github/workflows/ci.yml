@@ -22,7 +22,6 @@ jobs:
 
       - uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: "3.12"
           enable-cache: true
 
       - name: Cache pre-commit environments
@@ -52,7 +51,6 @@ jobs:
 
       - uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: "3.12"
           enable-cache: true
 
       - name: Install dependencies
