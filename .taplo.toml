@@ -1,0 +1,5 @@
+[formatting]
+allowed_blank_lines = 1
+column_width = 100
+compact_inline_tables = true
+indent_string = "    "

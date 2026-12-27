@@ -20,11 +20,6 @@
   // Ruff
   "ruff.configurationPreference": "filesystemFirst",
 
-  /* Even Better TOML */
-  "evenBetterToml.formatter.allowedBlankLines": 1,
-  "evenBetterToml.formatter.columnWidth": 100,
-  "evenBetterToml.formatter.compactInlineTables": true,
-
   /* Markdown */
   "markdown.validate.enabled": true,
   "markdown.validate.referenceLinks.enabled": "ignore",
@@ -48,7 +43,6 @@
     "*.md": "markdown",
 
     // JSONC
-    "*.manifest": "jsonc",
     "*.webmanifest": "jsonc",
     "*.code-snippets": "jsonc"
   },

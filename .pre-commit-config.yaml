@@ -1,5 +1,7 @@
 default_install_hook_types: [pre-commit, prepare-commit-msg]
 default_stages: [pre-commit]
+default_language_version:
+  node: lts
 
 repos:
   - repo: local
@@ -36,6 +38,15 @@ repos:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.10.3
+    hooks:
+      - id: prettier
+        files: \.(json|jsonc|code-snippets|code-workspace|webmanifest|ya?ml|js|cjs|mjs|css|html)$
+  - repo: https://github.com/ComPWA/taplo-pre-commit
+    rev: v0.9.3
+    hooks:
+      - id: taplo-format
   - repo: https://github.com/DavidAnson/markdownlint-cli2
     rev: v0.25.0
     hooks:
