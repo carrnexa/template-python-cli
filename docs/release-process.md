@@ -77,6 +77,7 @@ Follow these steps to publish a release. Steps 6 and 7 are manual until a tag-tr
 
     ```bash
     uv run pre-commit run --all-files
+    uv run pyright
     uv run pytest
     ```
 
