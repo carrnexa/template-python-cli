@@ -7,6 +7,7 @@
 - Run `uv run pre-commit run --all-files`, `uv run pyright`, and `uv run pytest` before considering a change done.
 - Record user-facing changes with `uv run python scripts/changelog.py append <category> '<entry>'`. See [release-process.md](../docs/release-process.md) for the categories and entry style.
 - Python conventions live in [python.instructions.md](instructions/python.instructions.md).
+- Commit message conventions live in [commit-instructions.md](commit-instructions.md).
 
 ## Documentation
 
