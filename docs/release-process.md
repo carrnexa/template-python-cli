@@ -49,7 +49,7 @@ The script creates the branch's directory and category file as needed and adds t
 
 ## Publishing a Release
 
-`main` only accepts changes through pull requests, so a release is prepared on its own branch and merged like any other change. The tag is created on the merge commit once the pull request is merged, and the GitHub release stays a draft until then, so nothing permanent happens before the release has been reviewed. Building the files and publishing the release are manual until a tag-triggered release workflow is added.
+`main` only accepts changes through pull requests, so a release is prepared on its own branch and merged like any other change. The tag is created on the merge commit once the pull request is merged, and the GitHub release stays a draft until then, so nothing permanent happens before the release has been reviewed. Building the files and publishing the release are manual until a release workflow is added.
 
 Run the commands from the repository root.
 
@@ -100,29 +100,57 @@ Run the commands from the repository root.
     gh release create vX.Y.Z --draft --title "vX.Y.Z" --notes-file release-notes.md dist/*.whl dist/*.tar.gz
     ```
 
-    A draft release has no tag yet. Its tag is created when it is published in step 8. Delete `release-notes.md` once the draft exists, and review the draft on GitHub alongside the pull request.
+    A draft release has no tag yet. Its tag is created when it is published in step 10. Delete `release-notes.md` once the draft exists.
 
-7. Once CI passes and the release has been reviewed, merge the pull request and update `main`:
+7. Review the pull request and the draft release together. Check for:
+
+    - The expected version in `pyproject.toml`, and a matching version change in `uv.lock` with no unrelated lockfile changes.
+    - A new `CHANGELOG.md` section with correctly grouped and worded entries and updated comparison links.
+    - Clear migration guidance for any breaking changes.
+    - Only the released fragment directories removed from `changes/`.
+    - Release notes on the draft that match the new changelog section, and both files attached.
+    - Passing CI.
+
+8. Before merging, make sure the release branch still contains the current `main`. Otherwise, changes merged into `main` after step 1 would be released without changelog entries, and the attached files would no longer match the tagged commit. From the release branch, count the commits on `main` that the branch is missing:
 
     ```bash
-    gh pr merge --merge --delete-branch
-    git switch main
-    git pull --ff-only
+    git fetch origin
+    git rev-list --count HEAD..origin/main
     ```
 
-    The merge commit contains the same files as the release commit the draft was built from, so the attached files still match.
-
-8. Tag the merge commit, push the tag, and publish the draft:
+    A result of `0` means the branch is current. If it is behind, don't merge it, and don't use the pull request's "Update branch" button either, since that brings in new fragments without compiling them. Close the pull request, delete the draft release and the branch, and start again from step 1:
 
     ```bash
-    git tag -a vX.Y.Z -m "Release vX.Y.Z"
+    gh pr close release/vX.Y.Z --delete-branch
+    gh release delete vX.Y.Z --yes
+    ```
+
+9. Merge the pull request, update `main`, and look up the merge commit, which is the release commit:
+
+    ```bash
+    gh pr merge release/vX.Y.Z --merge --delete-branch
+    git switch main
+    git pull --ff-only
+    gh pr view release/vX.Y.Z --json mergeCommit --jq .mergeCommit.oid
+    ```
+
+    Confirm that the release commit has the same files as the release branch the draft was built from. Its second parent is the last commit on the release branch, so an empty result means they match:
+
+    ```bash
+    git diff --stat <release-commit>^2 <release-commit>
+    ```
+
+10. Tag the release commit, push the tag, and publish the draft:
+
+    ```bash
+    git tag -a vX.Y.Z <release-commit> -m "Release vX.Y.Z"
     git push origin vX.Y.Z
     gh release edit vX.Y.Z --draft=false --latest
     ```
 
-    Pushing the annotated tag before publishing means GitHub uses it rather than creating a lightweight tag when the release is published.
+    Naming the commit keeps the tag on the release commit even if something else has been merged into `main` since. Pushing the annotated tag before publishing means GitHub uses it rather than creating a lightweight tag when the release is published.
 
-9. If the package is distributed through a package index such as PyPI, publish the same files there. For PyPI, use [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) once the project and repository are configured for it, since it uses short-lived credentials from GitHub instead of a long-lived API token.
+11. If the package is distributed through a package index such as PyPI, publish the same files there. For PyPI, use [Trusted Publishing](https://docs.pypi.org/trusted-publishers/) once the project and repository are configured for it, since it uses short-lived credentials from GitHub instead of a long-lived API token.
 
 ## Fixing a Published Release
 
