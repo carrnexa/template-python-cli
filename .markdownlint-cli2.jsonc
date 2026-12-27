@@ -14,7 +14,10 @@
     "strong-style": {"style": "asterisk"},
     "table-pipe-style": {"style": "leading_and_trailing"},
     "table-column-style": {"style": "compact"},
-    "reference-links-images": {"shortcut_syntax": true}
+    "reference-links-images": {
+      "shortcut_syntax": true,
+      "ignored_labels": ["x", "!note", "!tip", "!important", "!warning", "!caution"]
+    }
   },
 
   // Vendored from markdownlint-rule-extended-ascii v0.2.1 so no Node install is needed
