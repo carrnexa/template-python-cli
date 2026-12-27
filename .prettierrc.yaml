@@ -8,3 +8,8 @@ bracketSpacing: false
 objectWrap: "preserve"
 bracketSameLine: false
 arrowParens: "always"
+
+overrides:
+  - files: ["*.json", "*.jsonc"]
+    options:
+      trailingComma: "none"
