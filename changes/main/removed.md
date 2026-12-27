@@ -1,0 +1,1 @@
+- Removed the JSONC file association for `*.manifest` files, since those are XML.

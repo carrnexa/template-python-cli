@@ -1,0 +1,1 @@
+- Fixed Prettier adding trailing commas to JSON, JSONC, `.code-snippets`, and `.code-workspace` files.
