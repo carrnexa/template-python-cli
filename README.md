@@ -140,6 +140,17 @@ app example -h
 > [!NOTE]
 > Any environment-specific commands shown in a document will be prefixed with `uv run` unless stated otherwise. Doing so ensures compatibility across different operating systems and shell environments.
 
+## Repository Layout
+
+| Path | Purpose |
+| - | - |
+| [src/carrnexa/app_name/](src/carrnexa/app_name/) | The package, with the Typer app, its subcommands, and exit codes under `cli/` |
+| [tests/](tests/) | Tests for the package, hooks, and scripts, in folders that mirror theirs |
+| [scripts/](scripts/) | Repository automation, such as the changelog script |
+| [hooks/](hooks/) | Git hook scripts run through pre-commit |
+| [changes/](changes/) | Changelog fragments for the next release |
+| [docs/](docs/) | Process documentation |
+
 ## VS Code
 
 This repository includes workspace settings and recommended extensions for VS Code. When you first open the folder, trust the workspace and install the recommended extensions when prompted, or run **Extensions: Show Recommended Extensions** from the Command Palette. The formatters set in [.vscode/settings.json](.vscode/settings.json) do nothing until their extensions are installed.
