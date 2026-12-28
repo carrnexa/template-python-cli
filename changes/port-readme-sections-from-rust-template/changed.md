@@ -1,0 +1,1 @@
+- Changed the README checklist for new projects into a table, and added the `description`, the `carrnexa.app_name` imports, the CLI help text and its test, and the Copilot instructions that were missing from it, with the checks to run once the updates are made.

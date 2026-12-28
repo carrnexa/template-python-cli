@@ -1,0 +1,1 @@
+- Added Repository Layout and Checks sections to the README, covering what each top-level folder holds and the commands CI runs.

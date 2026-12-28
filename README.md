@@ -53,16 +53,15 @@ Generate a new project from this template with one of the following methods:
 
 Once generated, update all package-specific values to avoid conflicts with the original template repository. At minimum, this includes:
 
-- [pyproject.toml](pyproject.toml)
-    - `[project]`
-        - `name`
-        - `version`, reset to the new project's starting version, such as `0.1.0`
-    - `[project.urls]`
-    - `[tool.uv.build-backend]`
-    - `[project.scripts]`
-- [src/carrnexa/app_name/](src/carrnexa/app_name/)
-- [CHANGELOG.md](CHANGELOG.md), reset to an empty `[Unreleased]` section with no release sections or version links, as shown below
-- [changes/](changes/), with every fragment directory deleted and only `.gitkeep` kept
+| File | Values |
+| - | - |
+| [pyproject.toml](pyproject.toml) | `name`, `description`, and `version` in `[project]`, with `version` reset to the new project's starting version, such as `0.1.0`, plus the URLs in `[project.urls]`, `module-name` in `[tool.uv.build-backend]`, and the entry point in `[project.scripts]` |
+| [src/carrnexa/app_name/](src/carrnexa/app_name/) | The directory name, as described in the tip below, and the `carrnexa.app_name` imports inside it |
+| [src/carrnexa/app_name/cli/main.py](src/carrnexa/app_name/cli/main.py) | The `help` text of the root Typer app |
+| [tests/cli/](tests/cli/) | The `carrnexa.app_name` imports and the expected help text in `test_main.py` |
+| [.github/copilot-instructions.md](.github/copilot-instructions.md) | The package path in the project context |
+| [CHANGELOG.md](CHANGELOG.md) | Reset to an empty `[Unreleased]` section with no release sections or version links, as shown below |
+| [changes/](changes/) | Every fragment directory deleted, with only `.gitkeep` kept |
 
 > [!TIP]
 > The `src/carrnexa/app_name/` directory should match the new project name once the namespace prefix is removed and all hyphens are replaced with underscores. For example, if your new project name is `carrnexa-new-project`, the directory should be renamed to `src/carrnexa/new_project/`.
@@ -81,7 +80,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 [Unreleased]: https://github.com/carrnexa/<new-repo-name>/commits/main
 ```
 
-After those updates are made, run `uv sync` to align dependencies and package information with the new project configuration; then, remove this section and update any remaining references below.
+After those updates are made, sync the environment so the package is reinstalled under its new name, then run the checks to confirm everything still works:
+
+```bash
+uv sync
+uv run pre-commit run --all-files
+uv run pyright
+uv run pytest
+```
+
+Then remove this section and update any remaining references below.
 
 ## Quickstart
 
@@ -131,6 +139,27 @@ app example -h
 
 > [!NOTE]
 > Any environment-specific commands shown in a document will be prefixed with `uv run` unless stated otherwise. Doing so ensures compatibility across different operating systems and shell environments.
+
+## Repository Layout
+
+| Path | Purpose |
+| - | - |
+| [src/carrnexa/app_name/](src/carrnexa/app_name/) | The package, with the Typer app, its subcommands, and exit codes under `cli/` |
+| [tests/](tests/) | Tests for the package, hooks, and scripts, in folders that mirror theirs |
+| [scripts/](scripts/) | Repository automation, such as the changelog script |
+| [hooks/](hooks/) | Git hook scripts run through pre-commit |
+| [changes/](changes/) | Changelog fragments for the next release |
+| [docs/](docs/) | Process documentation |
+
+## Checks
+
+Run these checks before opening a pull request. CI runs the same commands, with pre-commit and pyright on Linux and the tests on Linux and Windows.
+
+| Command | Runs |
+| - | - |
+| `uv run pre-commit run --all-files` | Every pre-commit hook, including Ruff, Prettier, taplo, and markdownlint |
+| `uv run pyright` | Type checks for the package, tests, hooks, and scripts |
+| `uv run pytest` | All tests |
 
 ## VS Code
 
