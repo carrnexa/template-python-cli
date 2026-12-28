@@ -1,1 +1,0 @@
-- Rewrote the release process around a release branch, pull request, and draft release, since `main` only accepts pull requests, with the tag created on the merge commit and a note on immutable releases.

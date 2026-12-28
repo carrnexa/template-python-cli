@@ -1,1 +1,0 @@
-- Removed PowerShell 7 from the required software, since no documented command needs it.

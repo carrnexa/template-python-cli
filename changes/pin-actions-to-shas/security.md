@@ -1,1 +1,0 @@
-- Pinned the GitHub Actions in the CI workflow to commit SHAs, with the version in a comment for Dependabot to keep updated, so a moved or compromised tag cannot change what CI runs.
