@@ -151,6 +151,16 @@ app example -h
 | [changes/](changes/) | Changelog fragments for the next release |
 | [docs/](docs/) | Process documentation |
 
+## Checks
+
+Run these checks before opening a pull request. CI runs the same commands, with pre-commit and pyright on Linux and the tests on Linux and Windows.
+
+| Command | Runs |
+| - | - |
+| `uv run pre-commit run --all-files` | Every pre-commit hook, including Ruff, Prettier, taplo, and markdownlint |
+| `uv run pyright` | Type checks for the package, tests, hooks, and scripts |
+| `uv run pytest` | All tests |
+
 ## VS Code
 
 This repository includes workspace settings and recommended extensions for VS Code. When you first open the folder, trust the workspace and install the recommended extensions when prompted, or run **Extensions: Show Recommended Extensions** from the Command Palette. The formatters set in [.vscode/settings.json](.vscode/settings.json) do nothing until their extensions are installed.
