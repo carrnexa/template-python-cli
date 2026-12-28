@@ -1,0 +1,1 @@
+- Added comment placement rules to the Python instructions, covering blank lines before group labels and when to use trailing comments.

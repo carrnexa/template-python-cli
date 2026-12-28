@@ -1,0 +1,1 @@
+- Pointed the Copilot instructions at the README's Checks section instead of repeating the commands, so the README is the one list of checks.
