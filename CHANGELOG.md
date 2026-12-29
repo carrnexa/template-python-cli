@@ -6,6 +6,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-28
+
+### Added
+
+- Added comment placement rules to the Python instructions, covering blank lines before group labels and when to use trailing comments.
+- Added Repository Layout and Checks sections to the README, covering what each top-level folder holds and the commands CI runs.
+- Added the GitHub CLI to the required software in the README, since the release process uses it.
+
+### Changed
+
+- Pointed the Copilot instructions at the README's Checks section instead of repeating the commands, so the README is the one list of checks.
+- Changed the README checklist for new projects into a table, and added the `description`, the `carrnexa.app_name` imports, the CLI help text and its test, and the Copilot instructions that were missing from it, with the checks to run once the updates are made.
+- Added a review checklist and a check that the release branch contains the current `main` to the release process, and changed it to tag the merge commit by its SHA after confirming it matches the release branch.
+- Rewrote the release process around a release branch, pull request, and draft release, since `main` only accepts pull requests, with the tag created on the merge commit and a note on immutable releases.
+
+### Removed
+
+- Removed PowerShell 7 from the required software, since no documented command needs it.
+
+### Security
+
+- Pinned the GitHub Actions in the CI workflow to commit SHAs, with the version in a comment for Dependabot to keep updated, so a moved or compromised tag cannot change what CI runs.
+
 ## [1.1.0] - 2026-12-27
 
 ### Added
@@ -141,7 +164,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Updated project metadata and build configuration to the org-specific template implementation.
 - Refreshed the README and lockfile to match the renamed package and new project layout.
 
-[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/carrnexa/template-python-cli/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/carrnexa/template-python-cli/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/carrnexa/template-python-cli/compare/v1.0.2...v1.0.3
 [1.0.2]: https://github.com/carrnexa/template-python-cli/compare/v1.0.1...v1.0.2

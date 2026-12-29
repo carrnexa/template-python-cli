@@ -1,1 +1,0 @@
-- Added a review checklist and a check that the release branch contains the current `main` to the release process, and changed it to tag the merge commit by its SHA after confirming it matches the release branch.
