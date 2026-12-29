@@ -152,7 +152,7 @@ app example -h
 
 ## Checks
 
-Run these checks before opening a pull request. CI runs the same commands, with pre-commit and pyright on Linux and the tests on Linux and Windows.
+Run these checks before opening a pull request. CI runs the same commands, with pre-commit on Linux, and pyright and the tests on Linux and Windows with both the oldest supported Python, 3.12, and the newest, 3.14.
 
 | Command | Runs |
 | - | - |
