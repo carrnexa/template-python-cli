@@ -76,6 +76,7 @@ docstring-code-line-length = 100
 
 [tool.pyright]
 typeCheckingMode = "standard"
+reportDeprecated = "error"
 extraPaths = ["hooks", "scripts"]
 
 [tool.pytest.ini_options]
@@ -86,6 +87,7 @@ python_classes = ["Test*"]
 python_functions = ["test_*"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error"]
 addopts = [
     "-ra",                     # Show extra test summary info
     "--tb=short",              # Concise tracebacks
