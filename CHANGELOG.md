@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-29
+
+### Changed
+
+- Moved the comment rules from the Python instructions into the Copilot instructions, so they cover configuration and workflow files too, and added that comments only explain what the code doesn't make clear and stay trailing in dense sections when they fit.
+- Changed CI to run pyright and the tests on both Python 3.12, the oldest supported version, and 3.14, the newest release, and moved pyright from the Lint job into those checks so each version is type checked against its own standard library.
+- Changed pyright to report deprecated APIs as errors and pytest to fail on warnings, so code that would break on a newer Python is caught in CI rather than only shown in the editor.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added
@@ -164,7 +172,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Updated project metadata and build configuration to the org-specific template implementation.
 - Refreshed the README and lockfile to match the renamed package and new project layout.
 
-[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/carrnexa/template-python-cli/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/carrnexa/template-python-cli/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/carrnexa/template-python-cli/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/carrnexa/template-python-cli/compare/v1.0.3...v1.1.0
 [1.0.3]: https://github.com/carrnexa/template-python-cli/compare/v1.0.2...v1.0.3
