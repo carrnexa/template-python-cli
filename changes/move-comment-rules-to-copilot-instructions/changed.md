@@ -1,1 +1,0 @@
-- Moved the comment rules from the Python instructions into the Copilot instructions, so they cover configuration and workflow files too, and added that comments only explain what the code doesn't make clear and stay trailing in dense sections when they fit.

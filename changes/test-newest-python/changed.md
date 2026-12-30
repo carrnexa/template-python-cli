@@ -1,2 +1,0 @@
-- Changed CI to run pyright and the tests on both Python 3.12, the oldest supported version, and 3.14, the newest release, and moved pyright from the Lint job into those checks so each version is type checked against its own standard library.
-- Changed pyright to report deprecated APIs as errors and pytest to fail on warnings, so code that would break on a newer Python is caught in CI rather than only shown in the editor.
