@@ -56,7 +56,6 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked
 
-      # Pyright checks against the environment's Python, so each version's deprecations are caught
       - name: Run pyright
         run: uv run pyright
 
