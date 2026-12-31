@@ -16,8 +16,7 @@ repos:
         language: python
         entry: python hooks/check_invisible_characters.py
         types: [text]
-  - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v6.0.0
+  - repo: builtin
     hooks:
       - id: check-added-large-files
       - id: check-case-conflict
@@ -28,7 +27,6 @@ repos:
       - id: check-toml
       - id: check-xml
       - id: check-yaml
-      - id: debug-statements
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: trailing-whitespace
@@ -42,13 +40,13 @@ repos:
     hooks:
       - id: ruff-check
         name: ruff check
-        language: unsupported
+        language: system
         entry: uv run ruff check --fix --force-exclude
         types_or: [python, pyi]
         require_serial: true
       - id: ruff-format
         name: ruff format
-        language: unsupported
+        language: system
         entry: uv run ruff format --force-exclude
         types_or: [python, pyi]
         require_serial: true
