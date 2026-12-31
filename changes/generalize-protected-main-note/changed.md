@@ -1,0 +1,1 @@
+- Changed the release process to note that private repositories on a free plan can't use rulesets, so there sending every change to `main` through a pull request is a rule to follow rather than one GitHub checks.

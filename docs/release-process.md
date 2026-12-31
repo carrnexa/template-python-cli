@@ -49,7 +49,7 @@ The script creates the branch's directory and category file as needed and adds t
 
 ## Publishing a Release
 
-`main` only accepts changes through pull requests, so a release is prepared on its own branch and merged like any other change. The tag is created on the merge commit once the pull request is merged, and the GitHub release stays a draft until then, so nothing permanent happens before the release has been reviewed. Building the files and publishing the release are manual until a release workflow is added.
+Every change reaches `main` through a pull request, so a release is prepared on its own branch and merged like any other change. A ruleset on `main` enforces this where GitHub allows it, but private repositories on a free plan can't use rulesets, so there it's a rule to follow rather than one GitHub checks. The tag is created on the merge commit once the pull request is merged, and the GitHub release stays a draft until then, so nothing permanent happens before the release has been reviewed. Building the files and publishing the release are manual until a release workflow is added.
 
 Run the commands from the repository root.
 
