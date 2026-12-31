@@ -11,11 +11,6 @@ repos:
         language: python
         entry: python hooks/prepare_commit_msg.py
         stages: [prepare-commit-msg]
-      - id: invisible-characters
-        name: check for invisible characters
-        language: python
-        entry: python hooks/check_invisible_characters.py
-        types: [text]
   - repo: builtin
     hooks:
       - id: check-added-large-files
@@ -30,6 +25,25 @@ repos:
       - id: detect-private-key
       - id: end-of-file-fixer
       - id: trailing-whitespace
+      - id: replace-pattern
+        name: replace unusual spaces
+        args: ['[\p{Zs}&&[^ ]]', " "]
+        types: [text]
+      # Characters that render as nothing but can hide text from readers, such as instructions
+      # aimed at coding agents, or break copying and searching. Emoji sequences stay allowed.
+      - id: deny-pattern
+        name: check for invisible characters
+        types: [text]
+        args:
+          # Control and format characters, and line and paragraph separators
+          - '[\p{Cc}\p{Cf}\p{Zl}\p{Zp}&&[^\t\r\x{200D}\x{E0020}-\x{E007F}]]'
+          # Zero-width joiners that don't join two emoji
+          - '(?:^|[^\p{So}\x{1F3FB}-\x{1F3FF}\x{FE0F}])\x{200D}|\x{200D}(?:[^\p{So}]|$)'
+          # Tag characters outside a flag emoji such as England's
+          - '(?:^|[^\x{1F3F4}\x{E0020}-\x{E007F}])[\x{E0020}-\x{E007F}]'
+          # Blank-looking letters and marks, and variation selectors used to hide data in emoji
+          - '[\x{034F}\x{115F}\x{1160}\x{2800}\x{3164}\x{FFA0}\x{E0100}-\x{E01EF}]'
+          - '[\x{FE00}-\x{FE0F}]{2,}'
   - repo: https://github.com/myint/docformatter
     rev: v1.7.8
     hooks:
