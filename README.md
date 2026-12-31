@@ -83,7 +83,7 @@ After those updates are made, sync the environment so the package is reinstalled
 
 ```bash
 uv sync
-uv run pre-commit run --all-files
+uv run prek run --all-files
 uv run pyright
 uv run pytest
 ```
@@ -146,17 +146,17 @@ app example -h
 | [src/carrnexa/app_name/](src/carrnexa/app_name/) | The package, with the Typer app, its subcommands, and exit codes under `cli/` |
 | [tests/](tests/) | Tests for the package, hooks, and scripts, in folders that mirror theirs |
 | [scripts/](scripts/) | Repository automation, such as the changelog script |
-| [hooks/](hooks/) | Git hook scripts run through pre-commit |
+| [hooks/](hooks/) | Git hook scripts run through prek |
 | [changes/](changes/) | Changelog fragments for the next release |
 | [docs/](docs/) | Process documentation |
 
 ## Checks
 
-Run these checks before opening a pull request. CI runs the same commands, with pre-commit on Linux, and pyright and the tests on Linux and Windows with both the oldest supported Python, 3.12, and the newest, 3.14.
+Run these checks before opening a pull request. CI runs the same commands, with prek on Linux, and pyright and the tests on Linux and Windows with both the oldest supported Python, 3.12, and the newest, 3.14.
 
 | Command | Runs |
 | - | - |
-| `uv run pre-commit run --all-files` | Every pre-commit hook, including Ruff, Prettier, taplo, and markdownlint |
+| `uv run prek run --all-files` | Every Git hook, including Ruff, Prettier, taplo, and markdownlint |
 | `uv run pyright` | Type checks for the package, tests, hooks, and scripts |
 | `uv run pytest` | All tests |
 
@@ -166,14 +166,14 @@ This repository includes workspace settings and recommended extensions for VS Co
 
 ## Git Hooks
 
-This repository uses Git hooks to run a series of checks before code is committed and to prefix commit messages with the issue reference from the branch name. The prefix is added for the branch names GitHub and Jira create from an issue: `123-issue-title` becomes `GH-123:`, and `ABC-123-summary` or `feature/ABC-123-summary` becomes `ABC-123:`. Binary and data files are stored with Git LFS (see [.gitattributes](.gitattributes)), and files over 500 KB that are not tracked by LFS are rejected at commit time. If you are contributing to this project, set up Git LFS and the hooks locally by running the following commands:
+This repository uses Git hooks, run by [prek](https://prek.j178.dev), to run a series of checks before code is committed and to prefix commit messages with the issue reference from the branch name. The prefix is added for the branch names GitHub and Jira create from an issue: `123-issue-title` becomes `GH-123:`, and `ABC-123-summary` or `feature/ABC-123-summary` becomes `ABC-123:`. Binary and data files are stored with Git LFS (see [.gitattributes](.gitattributes)), and files over 500 KB that are not tracked by LFS are rejected at commit time. If you are contributing to this project, set up Git LFS and the hooks locally by running the following commands:
 
 ```bash
 git lfs install
-uv run pre-commit install
+uv run prek install
 ```
 
-The first commit takes a minute or two while pre-commit downloads Node.js and the hook tools. Later commits reuse them.
+The first commit takes a minute or two while prek downloads Node.js and the hook tools. Later commits reuse them.
 
 ## References
 

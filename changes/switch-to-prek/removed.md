@@ -1,0 +1,1 @@
+- Removed the `debug-statements` hook, since Ruff's `T10` rules already report leftover debugger calls.

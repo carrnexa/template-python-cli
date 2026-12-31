@@ -25,13 +25,7 @@ module-name = "carrnexa.app_name"
 app = "carrnexa.app_name.cli.main:app"
 
 [dependency-groups]
-dev = [
-    "pre-commit>=4.6.0",
-    "pyright>=1.1.414",
-    "pytest>=9.0.3",
-    "pytest-asyncio>=1.4.0",
-    "ruff>=0.17.8",
-]
+dev = ["prek>=0.6.2", "pyright>=1.1.414", "pytest>=9.0.3", "pytest-asyncio>=1.4.0", "ruff>=0.17.8"]
 
 [tool.ruff]
 line-length = 100
