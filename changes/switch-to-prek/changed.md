@@ -1,2 +1,3 @@
 - Replaced pre-commit with prek, a faster drop-in replacement that reads the same `.pre-commit-config.yaml` and is pinned in `uv.lock`. Install the hooks with `uv run prek install` and run them with `uv run prek run --all-files`.
 - Switched the standard checks from the `pre-commit-hooks` repository to prek's built-in versions of the same hooks.
+- Replaced the invisible character hook script with prek's built-in `deny-pattern` and `replace-pattern` hooks, which also catch Hangul fillers, the blank braille pattern, the combining grapheme joiner, and variation selectors used to hide data in emoji.
