@@ -80,7 +80,7 @@ Run the commands from the repository root.
 4. Run the release checks:
 
     ```bash
-    uv run pre-commit run --all-files
+    uv run prek run --all-files
     uv run pyright
     uv run pytest
     ```
